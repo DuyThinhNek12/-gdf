@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bostur</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .admin-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .admin-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-admin {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+        }
+
+        .color-picker-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .color-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-picker {
+            width: 60px;
+            height: 40px;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .current-settings {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .setting-value {
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .key-list-container,
+        .key-history-container {
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .key-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 2px solid rgba(102, 126, 234, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .key-item:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+
+        .key-info {
+            flex: 1;
+        }
+
+        .key-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .key-meta {
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .key-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .status-expired {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .key-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .key-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .key-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <div class="login-icon">🔐</div>
+            <h2 class="login-title">Đăng nhập Admin</h2>
+            <p class="login-subtitle">Vui lòng đăng nhập để truy cập Admin Panel</p>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">N</label>
+                    <input type="text" id="loginUsername" class="form-input" placeholder="Nhập tên đăng nhập" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">P</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn-admin btn-primary" style="width: 100%;">
+                        <span>🔓</span>
+                        <span>Login</span>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="login-info">
+                <p style="color: #666; font-size: 0.9rem; margin-top: 20px;">
+                    <strong>Mặc định:</strong> ThinhRobloxViet.com
+                </p>
+                <p style="color: #999; font-size: 0.85rem; margin-top: 10px;">
+                    
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <header class="brand-header" id="adminHeader" style="display: none;">
+        <div class="brand-logo">Bostur Admin</div>
+    </header>
+
+    <div class="admin-container" id="adminContainer" style="display: none;">
+        <div class="admin-header">
+            <h1 class="admin-title">Admin Panel</h1>
+            <p style="color: #666;">Quản lý hệ thống Get Key</p>
+        </div>
+
+        <!-- Quản lý Key -->
+        <div class="admin-section">
+            <h2 class="section-title">Quản lý Key</h2>
+            
+            <!-- Tạo Key Mới -->
+            <div class="form-group">
+                <label class="form-label">Tạo Key Mới</label>
+                <div class="form-row">
+                    <div>
+                        <label class="form-label" style="font-size: 0.9rem; margin-bottom: 5px;">Tên Key</label>
+                        <input type="text" id="customKeyName" class="form-input" placeholder="Nhập tên key (ví dụ: MyKey-123)" value="">
+                    </div>
+                    <div>
+                        <label class="form-label" style="font-size: 0.9rem; margin-bottom: 5px;">Thời hạn (giây)</label>
+                        <input type="number" id="customKeyExpiry" class="form-input" placeholder="Nhập thời hạn" min="1" value="20">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <button class="btn-admin btn-primary" onclick="createCustomKey()">
+                        <span>➕</span>
+                        <span>Tạo Key Mới</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách Key -->
+            <div class="form-group">
+                <label class="form-label">Danh sách Key</label>
+                <div id="keyList" class="key-list-container" style="max-height: 400px; overflow-y: auto; margin-top: 15px;">
+                    <!-- Danh sách key sẽ được load ở đây -->
+                </div>
+            </div>
+
+            <!-- Chỉnh sửa Key hiện tại -->
+            <div class="form-group" style="margin-top: 30px; padding-top: 30px; border-top: 2px solid rgba(102, 126, 234, 0.1);">
+                <label class="form-label">Chỉnh sửa Key đang hoạt động</label>
+                <div id="currentKeyInfo" class="current-settings" style="margin-bottom: 20px;">
+                    <!-- Thông tin key hiện tại sẽ được load ở đây -->
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label class="form-label" style="font-size: 0.9rem; margin-bottom: 5px;">Thời hạn mới (giây)</label>
+                        <input type="number" id="updateCurrentKeyExpiry" class="form-input" placeholder="Nhập thời hạn mới" min="1" value="">
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button class="btn-admin btn-primary" onclick="updateCurrentKeyExpiry()" style="width: 100%;">
+                            <span>⏱️</span>
+                            <span>Cập nhật Thời hạn</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cài đặt mặc định -->
+            <div class="form-group" style="margin-top: 30px; padding-top: 30px; border-top: 2px solid rgba(102, 126, 234, 0.1);">
+                <label class="form-label">Thời hạn Key mặc định (giây)</label>
+                <input type="number" id="keyExpiry" class="form-input" placeholder="Nhập thời hạn (ví dụ: 20)" min="1" value="20">
+            </div>
+            <div class="form-group">
+                <button class="btn-admin btn-primary" onclick="updateKeyExpiry()">
+                    <span>💾</span>
+                    <span>Cập nhật Thời hạn Mặc định</span>
+                </button>
+            </div>
+            <div class="current-settings">
+                <div class="setting-item">
+                    <span class="setting-label">Thời hạn mặc định:</span>
+                    <span class="setting-value" id="currentExpiry">20 giây</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Link đến Lịch sử Key -->
+        <div class="admin-section">
+            <h2 class="section-title">Lịch sử Key</h2>
+            <div class="form-group">
+                <p style="color: #666; margin-bottom: 20px;">
+                    Xem lịch sử đầy đủ tất cả key đã được tạo và sử dụng
+                </p>
+                <a href="history.html" class="btn-admin btn-primary" style="text-decoration: none;">
+                    <span>📜</span>
+                    <span>Xem Lịch sử Key</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Cài đặt Tài khoản -->
+        <div class="admin-section">
+            <h2 class="section-title">🔐 Cài đặt Tài khoản</h2>
+            <div class="form-group">
+                <label class="form-label">Thay đổi Tên đăng nhập</label>
+                <input type="text" id="newUsername" class="form-input" placeholder="Nhập tên đăng nhập mới" value="">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Thay đổi Mật khẩu</label>
+                <input type="password" id="newPassword" class="form-input" placeholder="Nhập mật khẩu mới" value="">
+            </div>
+            <div class="form-group">
+                <button class="btn-admin btn-primary" onclick="updateAdminCredentials()">
+                    <span>💾</span>
+                    <span>Cập nhật Thông tin Đăng nhập</span>
+                </button>
+            </div>
+            <div class="form-group" style="margin-top: 20px;">
+                <button class="btn-admin btn-danger" onclick="logout()">
+                    <span>🚪</span>
+                    <span>Đăng xuất</span>
+                </button>
+            </div>
+            <div class="current-settings">
+                <div class="setting-item">
+                    <span class="setting-label">Tên đăng nhập hiện tại:</span>
+                    <span class="setting-value" id="currentUsername">admin</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chỉnh sửa Màu sắc -->
+        <div class="admin-section">
+            <h2 class="section-title">Chỉnh sửa Màu sắc</h2>
+            <div class="color-picker-group">
+                <div class="form-group">
+                    <label class="form-label">Màu chính (Primary)</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="colorPrimary" class="color-picker" value="#667eea">
+                        <input type="text" id="colorPrimaryText" class="form-input" value="#667eea" style="flex: 1;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Màu phụ (Secondary)</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="colorSecondary" class="color-picker" value="#764ba2">
+                        <input type="text" id="colorSecondaryText" class="form-input" value="#764ba2" style="flex: 1;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Màu accent</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="colorAccent" class="color-picker" value="#f093fb">
+                        <input type="text" id="colorAccentText" class="form-input" value="#f093fb" style="flex: 1;">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <button class="btn-admin btn-primary" onclick="updateColors()">
+                    <span>🎨</span>
+                    <span>Áp dụng Màu sắc</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chỉnh sửa Tên -->
+        <div class="admin-section">
+            <h2 class="section-title">Chỉnh sửa Tên</h2>
+            <div class="form-group">
+                <label class="form-label">Tên thương hiệu</label>
+                <input type="text" id="brandName" class="form-input" placeholder="Nhập tên thương hiệu" value="Bostur">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Tiền tố Key</label>
+                <input type="text" id="keyPrefix" class="form-input" placeholder="Nhập tiền tố key" value="Bostur">
+            </div>
+            <div class="form-group">
+                <button class="btn-admin btn-primary" onclick="updateNames()">
+                    <span>✏️</span>
+                    <span>Cập nhật Tên</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Xóa tất cả -->
+        <div class="admin-section">
+            <h2 class="section-title">Xóa dữ liệu</h2>
+            <div class="form-group">
+                <button class="btn-admin btn-danger" onclick="clearAllData()">
+                    <span>🗑️</span>
+                    <span>Xóa tất cả Key và Cấu hình</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Nút quay lại -->
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" class="btn-admin btn-primary" style="text-decoration: none;">
+                <span>←</span>
+                <span>Quay lại Trang chủ</span>
+            </a>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Kiểm tra đăng nhập
+        function checkLogin() {
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn') === 'true';
+            const loginScreen = document.getElementById('loginScreen');
+            const adminContainer = document.getElementById('adminContainer');
+            const adminHeader = document.getElementById('adminHeader');
+            
+            if (!isLoggedIn) {
+                // Chưa đăng nhập, hiển thị màn hình login
+                if (loginScreen) loginScreen.style.display = 'flex';
+                if (adminContainer) adminContainer.style.display = 'none';
+                if (adminHeader) adminHeader.style.display = 'none';
+                return false;
+            } else {
+                // Đã đăng nhập, hiển thị admin panel
+                if (loginScreen) loginScreen.style.display = 'none';
+                if (adminContainer) adminContainer.style.display = 'block';
+                if (adminHeader) adminHeader.style.display = 'block';
+                return true;
+            }
+        }
+        
+        // Xử lý đăng nhập
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            // Lấy thông tin đăng nhập đã lưu hoặc dùng mặc định
+            const savedUsername = localStorage.getItem('adminUsername') || 'Thinh';
+            const savedPassword = localStorage.getItem('adminPassword') || 'Thinh1312209';
+            
+            if (username === savedUsername && password === savedPassword) {
+                // Đăng nhập thành công
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                sessionStorage.setItem('adminLoginTime', Date.now().toString());
+                
+                checkLogin();
+                loadAdminContent();
+                showToast('Đăng nhập thành công!', 'success');
+            } else {
+                showToast('Tên đăng nhập hoặc mật khẩu không đúng!', 'error');
+                document.getElementById('loginPassword').value = '';
+            }
+        }
+        
+        // Đăng xuất
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminLoginTime');
+            checkLogin();
+            showToast('Đã đăng xuất', 'success');
+        }
+        
+        // Load nội dung admin sau khi đăng nhập
+        function loadAdminContent() {
+            loadCurrentSettings();
+            setupColorPickers();
+            loadKeyList();
+            loadKeyHistory();
+            loadCurrentKeyInfo();
+            // Cập nhật thông tin key hiện tại mỗi giây
+            setInterval(loadCurrentKeyInfo, 1000);
+        }
+        
+        // Load cấu hình hiện tại
+        document.addEventListener('DOMContentLoaded', () => {
+            // Kiểm tra đăng nhập trước
+            if (checkLogin()) {
+                loadAdminContent();
+            }
+            
+            // Xử lý form đăng nhập
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleLogin);
+            }
+        });
+
+        // Setup color pickers
+        function setupColorPickers() {
+            const colorInputs = ['colorPrimary', 'colorSecondary', 'colorAccent'];
+            colorInputs.forEach(id => {
+                const picker = document.getElementById(id);
+                const text = document.getElementById(id + 'Text');
+                
+                picker.addEventListener('input', (e) => {
+                    text.value = e.target.value;
+                });
+                
+                text.addEventListener('input', (e) => {
+                    if (/^#[0-9A-F]{6}$/i.test(e.target.value)) {
+                        picker.value = e.target.value;
+                    }
+                });
+            });
+        }
+
+        // Load cấu hình hiện tại
+        function loadCurrentSettings() {
+            // Load thời hạn
+            const savedExpiry = localStorage.getItem('adminKeyExpiry') || '20';
+            document.getElementById('keyExpiry').value = savedExpiry;
+            document.getElementById('currentExpiry').textContent = savedExpiry + ' giây';
+
+            // Load màu sắc
+            const colors = JSON.parse(localStorage.getItem('adminColors') || '{"primary":"#667eea","secondary":"#764ba2","accent":"#f093fb"}');
+            document.getElementById('colorPrimary').value = colors.primary;
+            document.getElementById('colorPrimaryText').value = colors.primary;
+            document.getElementById('colorSecondary').value = colors.secondary;
+            document.getElementById('colorSecondaryText').value = colors.secondary;
+            document.getElementById('colorAccent').value = colors.accent;
+            document.getElementById('colorAccentText').value = colors.accent;
+
+            // Load tên
+            const brandName = localStorage.getItem('adminBrandName') || 'Bostur';
+            const keyPrefix = localStorage.getItem('adminKeyPrefix') || 'Bostur';
+            document.getElementById('brandName').value = brandName;
+            document.getElementById('keyPrefix').value = keyPrefix;
+        }
+
+        // Tạo key tùy chỉnh
+        function createCustomKey() {
+            const keyName = document.getElementById('customKeyName').value.trim();
+            const keyExpiry = parseInt(document.getElementById('customKeyExpiry').value);
+            
+            if (!keyName) {
+                showToast('Vui lòng nhập tên key', 'error');
+                return;
+            }
+            
+            if (!keyExpiry || keyExpiry < 1) {
+                showToast('Vui lòng nhập thời hạn hợp lệ', 'error');
+                return;
+            }
+            
+            // Tạo key object
+            const keyId = 'key_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            const keyCreatedTime = new Date();
+            const keyExpiryTime = new Date();
+            keyExpiryTime.setSeconds(keyExpiryTime.getSeconds() + keyExpiry);
+            
+            const keyData = {
+                id: keyId,
+                name: keyName,
+                createdAt: keyCreatedTime.toISOString(),
+                expiresAt: keyExpiryTime.toISOString(),
+                expirySeconds: keyExpiry,
+                status: 'active'
+            };
+            
+            // Lưu vào danh sách key
+            let keyList = JSON.parse(localStorage.getItem('adminKeyListAll') || '[]');
+            keyList.unshift(keyData); // Thêm vào đầu danh sách
+            localStorage.setItem('adminKeyList', JSON.stringify(keyData)); // Lưu key hiện tại
+            localStorage.setItem('adminKeyListAll', JSON.stringify(keyList)); // Lưu tất cả key
+            
+            // Lưu vào lịch sử
+            let keyHistory = JSON.parse(localStorage.getItem('adminKeyHistory') || '[]');
+            keyHistory.unshift({
+                ...keyData,
+                action: 'created'
+            });
+            // Giới hạn lịch sử 100 key
+            if (keyHistory.length > 100) {
+                keyHistory = keyHistory.slice(0, 100);
+            }
+            localStorage.setItem('adminKeyHistory', JSON.stringify(keyHistory));
+            
+            // Cập nhật key hiện tại (để sử dụng ngay)
+            localStorage.setItem('keyExpiry', keyExpiryTime.toISOString());
+            localStorage.setItem('keyValue', keyName);
+            
+            // Xóa input
+            document.getElementById('customKeyName').value = '';
+            document.getElementById('customKeyExpiry').value = '20';
+            
+            // Reload danh sách
+            loadKeyList();
+            loadKeyHistory();
+            
+            showToast('Đã tạo key: ' + keyName, 'success');
+        }
+
+        // Load danh sách key
+        function loadKeyList() {
+            const keyList = JSON.parse(localStorage.getItem('adminKeyListAll') || '[]');
+            const container = document.getElementById('keyList');
+            
+            if (keyList.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔑</div>
+                        <p>Chưa có key nào</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = keyList.map(key => {
+                const createdAt = new Date(key.createdAt);
+                const expiresAt = new Date(key.expiresAt);
+                const now = new Date();
+                const isExpired = expiresAt < now;
+                const status = isExpired ? 'expired' : 'active';
+                const statusText = isExpired ? 'Hết hạn' : 'Đang hoạt động';
+                
+                return `
+                    <div class="key-item">
+                        <div class="key-info">
+                            <div class="key-name">${key.name}</div>
+                            <div class="key-meta">
+                                <span>Tạo: ${createdAt.toLocaleString('vi-VN')}</span>
+                                <span>Hết hạn: ${expiresAt.toLocaleString('vi-VN')}</span>
+                                <span>Thời hạn: ${key.expirySeconds}s</span>
+                                <span class="key-status status-${status}">${statusText}</span>
+                            </div>
+                        </div>
+                        <div class="key-actions">
+                            <button class="btn-admin btn-primary btn-small" onclick="useKey('${key.id}')">
+                                Sử dụng
+                            </button>
+                            <button class="btn-admin btn-danger btn-small" onclick="deleteKey('${key.id}')">
+                                Xóa
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load lịch sử key
+        function loadKeyHistory() {
+            const history = JSON.parse(localStorage.getItem('adminKeyHistory') || '[]');
+            const container = document.getElementById('keyHistory');
+            
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📜</div>
+                        <p>Chưa có lịch sử</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = history.map(item => {
+                const date = new Date(item.createdAt);
+                const expiresAt = new Date(item.expiresAt);
+                const now = new Date();
+                const isExpired = expiresAt < now;
+                const status = isExpired ? 'expired' : 'active';
+                const statusText = isExpired ? 'Hết hạn' : 'Đang hoạt động';
+                const actionText = item.action === 'created' ? 'Tạo mới' : item.action === 'used' ? 'Sử dụng' : item.action === 'deleted' ? 'Xóa' : 'Khác';
+                
+                return `
+                    <div class="key-item">
+                        <div class="key-info">
+                            <div class="key-name">${item.name}</div>
+                            <div class="key-meta">
+                                <span>${actionText}</span>
+                                <span>${date.toLocaleString('vi-VN')}</span>
+                                <span>Thời hạn: ${item.expirySeconds}s</span>
+                                <span class="key-status status-${status}">${statusText}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Sử dụng key
+        function useKey(keyId) {
+            const keyList = JSON.parse(localStorage.getItem('adminKeyListAll') || '[]');
+            const key = keyList.find(k => k.id === keyId);
+            
+            if (!key) {
+                showToast('Không tìm thấy key', 'error');
+                return;
+            }
+            
+            // Cập nhật key hiện tại
+            localStorage.setItem('keyExpiry', key.expiresAt);
+            localStorage.setItem('keyValue', key.name);
+            localStorage.setItem('adminKeyList', JSON.stringify(key));
+            
+            // Thêm vào lịch sử
+            let keyHistory = JSON.parse(localStorage.getItem('adminKeyHistory') || '[]');
+            keyHistory.unshift({
+                ...key,
+                action: 'used',
+                usedAt: new Date().toISOString()
+            });
+            if (keyHistory.length > 100) {
+                keyHistory = keyHistory.slice(0, 100);
+            }
+            localStorage.setItem('adminKeyHistory', JSON.stringify(keyHistory));
+            
+            loadKeyHistory();
+            showToast('Đã kích hoạt key: ' + key.name, 'success');
+        }
+
+        // Xóa key
+        function deleteKey(keyId) {
+            if (!confirm('Bạn có chắc chắn muốn xóa key này?')) {
+                return;
+            }
+            
+            let keyList = JSON.parse(localStorage.getItem('adminKeyListAll') || '[]');
+            const key = keyList.find(k => k.id === keyId);
+            
+            if (key) {
+                // Thêm vào lịch sử
+                let keyHistory = JSON.parse(localStorage.getItem('adminKeyHistory') || '[]');
+                keyHistory.unshift({
+                    ...key,
+                    action: 'deleted',
+                    deletedAt: new Date().toISOString()
+                });
+                if (keyHistory.length > 100) {
+                    keyHistory = keyHistory.slice(0, 100);
+                }
+                localStorage.setItem('adminKeyHistory', JSON.stringify(keyHistory));
+            }
+            
+            keyList = keyList.filter(k => k.id !== keyId);
+            localStorage.setItem('adminKeyListAll', JSON.stringify(keyList));
+            
+            loadKeyList();
+            loadKeyHistory();
+            showToast('Đã xóa key', 'success');
+        }
+
+        // Xóa lịch sử
+        function clearKeyHistory() {
+            if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ lịch sử?')) {
+                return;
+            }
+            
+            localStorage.removeItem('adminKeyHistory');
+            loadKeyHistory();
+            showToast('Đã xóa lịch sử', 'success');
+        }
+
+        // Load thông tin key hiện tại
+        function loadCurrentKeyInfo() {
+            const savedKey = localStorage.getItem('keyValue');
+            const savedExpiry = localStorage.getItem('keyExpiry');
+            const container = document.getElementById('currentKeyInfo');
+            
+            if (!savedKey || !savedExpiry) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <p style="color: #999; margin: 0;">Chưa có key đang hoạt động</p>
+                    </div>
+                `;
+                document.getElementById('updateCurrentKeyExpiry').value = '';
+                return;
+            }
+            
+            const expiryTime = new Date(savedExpiry);
+            const now = new Date();
+            const diff = expiryTime - now;
+            
+            if (diff <= 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <p style="color: #dc2626; margin: 0;">Key đã hết hạn</p>
+                    </div>
+                `;
+                document.getElementById('updateCurrentKeyExpiry').value = '';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            let timeRemaining = '';
+            if (days > 0) {
+                timeRemaining = `${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây`;
+            } else if (hours > 0) {
+                timeRemaining = `${hours} giờ ${minutes} phút ${seconds} giây`;
+            } else if (minutes > 0) {
+                timeRemaining = `${minutes} phút ${seconds} giây`;
+            } else {
+                timeRemaining = `${seconds} giây`;
+            }
+            
+            container.innerHTML = `
+                <div class="setting-item">
+                    <span class="setting-label">Key hiện tại:</span>
+                    <span class="setting-value" style="font-family: 'Courier New', monospace; font-weight: 700;">${savedKey}</span>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Thời gian còn lại:</span>
+                    <span class="setting-value" id="currentKeyTimeRemaining">${timeRemaining}</span>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Hết hạn lúc:</span>
+                    <span class="setting-value">${expiryTime.toLocaleString('vi-VN')}</span>
+                </div>
+            `;
+            
+            // Cập nhật giá trị input với thời hạn còn lại (tính bằng giây)
+            const remainingSeconds = Math.ceil(diff / 1000);
+            document.getElementById('updateCurrentKeyExpiry').value = remainingSeconds;
+        }
+
+        // Cập nhật thời hạn key hiện tại
+        function updateCurrentKeyExpiry() {
+            const newExpirySeconds = parseInt(document.getElementById('updateCurrentKeyExpiry').value);
+            const savedKey = localStorage.getItem('keyValue');
+            const savedExpiry = localStorage.getItem('keyExpiry');
+            
+            if (!savedKey || !savedExpiry) {
+                showToast('Không có key đang hoạt động', 'error');
+                return;
+            }
+            
+            if (!newExpirySeconds || newExpirySeconds < 1) {
+                showToast('Vui lòng nhập thời hạn hợp lệ', 'error');
+                return;
+            }
+            
+            // Tính thời gian hết hạn mới (từ thời điểm hiện tại)
+            const newExpiryTime = new Date();
+            newExpiryTime.setSeconds(newExpiryTime.getSeconds() + newExpirySeconds);
+            
+            // Cập nhật thời hạn trong localStorage
+            // Đây là nguồn dữ liệu chính mà getkey.html sẽ đọc
+            localStorage.setItem('keyExpiry', newExpiryTime.toISOString());
+            
+            // Cập nhật trong danh sách key nếu có
+            let keyList = JSON.parse(localStorage.getItem('adminKeyListAll') || '[]');
+            const currentKeyData = JSON.parse(localStorage.getItem('adminKeyList') || '{}');
+            if (currentKeyData.id) {
+                const keyIndex = keyList.findIndex(k => k.id === currentKeyData.id);
+                if (keyIndex !== -1) {
+                    keyList[keyIndex].expiresAt = newExpiryTime.toISOString();
+                    keyList[keyIndex].expirySeconds = newExpirySeconds;
+                    localStorage.setItem('adminKeyListAll', JSON.stringify(keyList));
+                    
+                    currentKeyData.expiresAt = newExpiryTime.toISOString();
+                    currentKeyData.expirySeconds = newExpirySeconds;
+                    localStorage.setItem('adminKeyList', JSON.stringify(currentKeyData));
+                }
+            }
+            
+            // Reload danh sách và thông tin
+            loadKeyList();
+            loadCurrentKeyInfo();
+            
+            showToast('Đã cập nhật thời hạn key hiện tại. Trang getkey.html sẽ tự động cập nhật.', 'success');
+        }
+
+        // Cập nhật thời hạn mặc định
+        function updateKeyExpiry() {
+            const expiry = parseInt(document.getElementById('keyExpiry').value);
+            if (!expiry || expiry < 1) {
+                showToast('Vui lòng nhập thời hạn hợp lệ', 'error');
+                return;
+            }
+            
+            localStorage.setItem('adminKeyExpiry', expiry.toString());
+            document.getElementById('currentExpiry').textContent = expiry + ' giây';
+            
+            showToast('Đã cập nhật thời hạn mặc định', 'success');
+        }
+
+        // Cập nhật thông tin đăng nhập
+        function updateAdminCredentials() {
+            const newUsername = document.getElementById('newUsername').value.trim();
+            const newPassword = document.getElementById('newPassword').value;
+            
+            if (!newUsername) {
+                showToast('Vui lòng nhập tên đăng nhập', 'error');
+                return;
+            }
+            
+            if (newPassword && newPassword.length < 6) {
+                showToast('Mật khẩu phải có ít nhất 6 ký tự', 'error');
+                return;
+            }
+            
+            // Cập nhật username
+            localStorage.setItem('adminUsername', newUsername);
+            document.getElementById('currentUsername').textContent = newUsername;
+            
+            // Cập nhật password nếu có
+            if (newPassword) {
+                localStorage.setItem('adminPassword', newPassword);
+            }
+            
+            // Xóa password field
+            document.getElementById('newPassword').value = '';
+            
+            showToast('Đã cập nhật thông tin đăng nhập', 'success');
+        }
+
+        // Cập nhật màu sắc
+        function updateColors() {
+            const colors = {
+                primary: document.getElementById('colorPrimary').value,
+                secondary: document.getElementById('colorSecondary').value,
+                accent: document.getElementById('colorAccent').value
+            };
+            
+            localStorage.setItem('adminColors', JSON.stringify(colors));
+            applyColors(colors);
+            showToast('Đã cập nhật màu sắc', 'success');
+        }
+
+        // Áp dụng màu sắc
+        function applyColors(colors) {
+            const root = document.documentElement;
+            root.style.setProperty('--color-primary', colors.primary);
+            root.style.setProperty('--color-secondary', colors.secondary);
+            root.style.setProperty('--color-accent', colors.accent);
+            
+            // Cập nhật CSS động
+            const style = document.createElement('style');
+            style.textContent = `
+                .brand-logo,
+                .key-icon,
+                .landing-title {
+                    background: linear-gradient(135deg, ${colors.primary} 0%, ${colors.secondary} 50%, ${colors.accent} 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Cập nhật tên
+        function updateNames() {
+            const brandName = document.getElementById('brandName').value.trim();
+            const keyPrefix = document.getElementById('keyPrefix').value.trim();
+            
+            if (!brandName || !keyPrefix) {
+                showToast('Vui lòng nhập đầy đủ thông tin', 'error');
+                return;
+            }
+            
+            localStorage.setItem('adminBrandName', brandName);
+            localStorage.setItem('adminKeyPrefix', keyPrefix);
+            
+            // Cập nhật tên trên trang
+            const brandLogos = document.querySelectorAll('.brand-logo');
+            brandLogos.forEach(logo => {
+                if (logo.textContent.includes('Admin')) {
+                    logo.textContent = brandName + ' Admin';
+                } else {
+                    logo.textContent = brandName;
+                }
+            });
+            
+            showToast('Đã cập nhật tên', 'success');
+        }
+
+        // Xóa tất cả dữ liệu
+        function clearAllData() {
+            if (!confirm('Bạn có chắc chắn muốn xóa tất cả key và cấu hình?')) {
+                return;
+            }
+            
+            localStorage.removeItem('keyExpiry');
+            localStorage.removeItem('keyValue');
+            localStorage.removeItem('keyDeviceFingerprint');
+            localStorage.removeItem('adminKeyExpiry');
+            localStorage.removeItem('adminColors');
+            localStorage.removeItem('adminBrandName');
+            localStorage.removeItem('adminKeyPrefix');
+            
+            showToast('Đã xóa tất cả dữ liệu', 'success');
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
+
+        // Hiển thị thông báo
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.style.background = type === 'error' ? '#ef4444' : '#10b981';
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Load màu sắc khi trang load
+        const savedColors = localStorage.getItem('adminColors');
+        if (savedColors) {
+            applyColors(JSON.parse(savedColors));
+        }
+    </script>
+</body>
+</html>
+

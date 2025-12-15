@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bostur - Get Key</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tổng hợp Key ở góc trái trên -->
+    <div class="key-stats-widget" id="keyStatsWidget">
+        <div class="stats-header">
+            <span class="stats-icon"></span>
+            <span class="stats-title">Key Synthesis</span>
+        </div>
+        <div class="stats-content">
+            <div class="stat-item">
+                <span class="stat-label">Total:</span>
+                <span class="stat-value" id="totalKeys">0</span>
+            </div>
+        </div>
+    </div>
+
+    <p class="landing-subtitle">Nhận chìa khóa API của bạn ngay bây giờ</p>
+    
+    <header class="brand-header">
+        <div class="brand-logo">Bostur</div>
+    </header>
+    
+    <div class="container">
+        <div class="landing-box">
+            <div class="landing-icon-wrapper">
+                <div class="landing-icon">B</div>
+                <div class="landing-glow"></div>
+            </div>
+            <h1 class="landing-title">Get Key Bostur</h1>
+            <div class="landing-buttons">
+                <a href="https://discord.gg/bostur" target="_blank" class="btn-discord-landing">
+                    <svg class="discord-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                    </svg>
+                    <span class="discord-text">Join Discord</span>
+                </a>
+                <a href="http://localhost:8000/getkey.htmls" target="_blank" rel="noopener noreferrer" class="btn-get-key" id="getKeyBtn">
+                    <span class="get-key-text">Get Key</span>
+                    <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load và hiển thị thống kê key
+        function loadKeyStats() {
+            try {
+                const history = JSON.parse(localStorage.getItem('keyUsageHistory') || '[]');
+                const total = history.length;
+                document.getElementById('totalKeys').textContent = total;
+            } catch (e) {
+                console.error('Error loading key stats:', e);
+            }
+        }
+        
+        // Load stats khi trang load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadKeyStats();
+            // Cập nhật stats mỗi 5 giây
+            setInterval(loadKeyStats, 5000);
+        });
+
+        // Generate UUID function
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+        
+        // Smooth scroll và animation
+        document.getElementById('getKeyBtn').addEventListener('click', function(e) {
+            // Ngăn chặn hành vi mặc định của link
+            e.preventDefault();
+            
+            // Xóa UUID cũ và UUID đã truy cập (nếu có) để tạo UUID mới
+            sessionStorage.removeItem('currentKeyUUID');
+            sessionStorage.removeItem('accessedUUID');
+            localStorage.removeItem('currentKeyUUID');
+            
+            // Tạo UUID mới cho key này
+            const newUUID = generateUUID();
+            
+            // Lưu UUID mới vào cả sessionStorage và localStorage (để tránh mất khi redirect)
+            sessionStorage.setItem('currentKeyUUID', newUUID);
+            localStorage.setItem('currentKeyUUID', newUUID);
+            sessionStorage.setItem('hasAccessedGetKey', 'true');
+            localStorage.setItem('hasAccessedGetKey', 'true');
+            
+            // Animation khi click
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+            
+            // Kiểm tra nếu link là localhost (file trung gian) thì tạo file đó
+            const externalLink = this.getAttribute('href');
+            
+            // Nếu link là localhost (getkey.htmls), tạo file trung gian để xử lý callback
+            if (externalLink.includes('localhost') && externalLink.includes('getkey.html')) {
+                // Tạo link callback với UUID
+                const baseUrl = window.location.origin;
+                const callbackUrl = `${baseUrl}/getkey.html?result=${newUUID}`;
+                const redirectUrl = `${externalLink}?callback=${encodeURIComponent(callbackUrl)}`;
+                
+                // Mở link trong tab mới
+                window.open(redirectUrl, '_blank', 'noopener,noreferrer');
+            } else {
+                // Link external thực sự, thêm callback URL
+                const baseUrl = window.location.origin;
+                const callbackUrl = `${baseUrl}/getkey.html?result=${newUUID}`;
+                const externalLinkWithCallback = externalLink.includes('?') 
+                    ? `${externalLink}&callback=${encodeURIComponent(callbackUrl)}`
+                    : `${externalLink}?callback=${encodeURIComponent(callbackUrl)}`;
+                
+                // Mở link external trong tab mới
+                window.open(externalLinkWithCallback, '_blank', 'noopener,noreferrer');
+            }
+            
+            // Redirect tab hiện tại đến getkey.html với UUID sau khi mở link
+            setTimeout(() => {
+                window.location.href = `getkey.html?result=${newUUID}`;
+            }, 500);
+        });
+    </script>
+    <script src="admin-config.js"></script>
+</body>
+</html>

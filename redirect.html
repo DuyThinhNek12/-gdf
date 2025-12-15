@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <meta http-equiv="refresh" content="2;url=getkey.html">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="brand-header">
+        <div class="brand-logo">Bostur</div>
+    </header>
+    
+    <div class="container">
+        <div class="redirect-box">
+            <div class="redirect-icon-wrapper">
+                <div class="redirect-icon">B</div>
+                <div class="redirect-glow"></div>
+            </div>
+            <h2 class="redirect-title">Đang chuyển hướng...</h2>
+            <p class="redirect-text">Vui lòng đợi trong giây lát</p>
+            <div class="redirect-loader">
+                <div class="loader"></div>
+            </div>
+            <p class="redirect-link">Nếu không tự động chuyển, <a href="getkey.html">click vào đây</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Redirect sau 2 giây
+        setTimeout(function() {
+            window.location.href = 'getkey.html';
+        }, 2000);
+    </script>
+</body>
+</html>
+
